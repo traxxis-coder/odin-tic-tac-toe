@@ -1,4 +1,5 @@
 # This class governs the placement of Xs and Os on the board
+# checks valid placement and victory conditions
 class XsAndOs
   VICTORY = [[[1, 1], [1, 2], [1, 3]],
              [[2, 1], [2, 2], [2, 3]],
@@ -32,7 +33,6 @@ class XsAndOs
       XsAndOs.new(x, y, symbol)
     else
       puts 'Invalid coordinates.'
-      place_symbol(symbol)
     end
   end
 
@@ -45,10 +45,16 @@ class XsAndOs
   end
 
   def self.victory?(symbol)
+    puts "all_os => #{@@all_os}"
+    puts "all_os => #{@@all_os}"
     VICTORY.reduce(true) do |victory, conditon|
       conditon.reduce(victory) do |_, cond|
         return false unless symbol == '| X |' ? @@all_xs.include?(cond) : @@all_os.include?(cond)
       end
     end
+  end
+
+  def to_s
+    "[#{x}, #{y}] => #{symbol}"
   end
 end

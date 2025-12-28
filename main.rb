@@ -1,5 +1,17 @@
 require_relative 'lib/play_game'
 
 game = PlayGame.new_game
-new_symbol = PlayGame.play_round('| X |')
-game.update_board(new_symbol)
+loop do
+  new_symbol = PlayGame.play_round('| X |')
+  game.update_board(new_symbol)
+  if XsAndOs.victory?('| X |')
+    puts 'Player X wins! Congratulations!'
+    break
+  end
+  new_symbol = PlayGame.play_round('| O |')
+  game.update_board(new_symbol)
+  if XsAndOs.victory?('| O |')
+    puts 'Player O wins! Congratulations!'
+    break
+  end
+end

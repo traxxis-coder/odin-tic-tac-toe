@@ -11,6 +11,7 @@ class GameBoard
   end
 
   def update_board(x_or_o)
+    puts x_or_o
     board[x_or_o.x][x_or_o.y] = x_or_o.symbol
     display_board
   end
