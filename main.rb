@@ -8,11 +8,17 @@ loop do
     if XsAndOs.victory?('| X |')
       puts 'Player X wins! Congratulations!'
       break
+    elsif game.full_board?
+      puts 'This game is a draw!'
+      break
     end
     new_symbol = PlayGame.play_round('| O |')
     game.update_board(new_symbol)
     if XsAndOs.victory?('| O |')
       puts 'Player O wins! Congratulations!'
+      break
+    elsif game.full_board?
+      puts 'This game is a draw!'
       break
     end
   end

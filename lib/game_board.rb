@@ -2,6 +2,7 @@
 class GameBoard
   attr_reader :board
 
+  @@symbols_total = 0
   @@board = [[['| 0 |'], ['| 1 |'], ['| 2 |'], ['| 3 |']],
              [['| 1 |'], ['|   |'], ['|   |'], ['|   |']],
              [['| 2 |'], ['|   |'], ['|   |'], ['|   |']],
@@ -13,7 +14,12 @@ class GameBoard
   def update_board(x_or_o)
     puts x_or_o
     board[x_or_o.x][x_or_o.y] = x_or_o.symbol
+    @@symbols_total += 1
     display_board
+  end
+
+  def full_board?
+    @@symbols_total >= 9
   end
 
   def display_board
@@ -23,7 +29,10 @@ class GameBoard
   end
 
   def clear_board
-    @board = @@board
+    @board = [[['| 0 |'], ['| 1 |'], ['| 2 |'], ['| 3 |']],
+              [['| 1 |'], ['|   |'], ['|   |'], ['|   |']],
+              [['| 2 |'], ['|   |'], ['|   |'], ['|   |']],
+              [['| 3 |'], ['|   |'], ['|   |'], ['|   |']]]
   end
 end
 
