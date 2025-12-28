@@ -45,11 +45,10 @@ class XsAndOs
   end
 
   def self.victory?(symbol)
-    puts "all_os => #{@@all_os}"
-    puts "all_os => #{@@all_os}"
-    VICTORY.reduce(true) do |victory, conditon|
-      conditon.reduce(victory) do |_, cond|
-        return false unless symbol == '| X |' ? @@all_xs.include?(cond) : @@all_os.include?(cond)
+    list = symbol == '| X |' ? @@all_xs : @@all_os
+    VICTORY.any? do |line|
+      line.all? do |item|
+        list.include?(item)
       end
     end
   end

@@ -9,6 +9,7 @@ module PlayGame
 
   def self.play_round(symbol)
     new_symbol = XsAndOs.place_symbol(PlayGame.input_coords(symbol), symbol) until new_symbol
+    new_symbol
   end
 
   def self.input_coords(symbol)

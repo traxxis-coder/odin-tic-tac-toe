@@ -21,6 +21,10 @@ class GameBoard
       puts [@board[index][0], @board[index][1], @board[index][2], @board[index][3]].join('')
     end
   end
+
+  def clear_board
+    @board = @@board
+  end
 end
 
 GameBoard.new.display_board
