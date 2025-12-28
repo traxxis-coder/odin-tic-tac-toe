@@ -1,7 +1,7 @@
 require_relative 'lib/play_game'
 
-game = PlayGame.new_game
 loop do
+  game = PlayGame.new_game
   loop do
     new_symbol = PlayGame.play_round('| X |')
     game.update_board(new_symbol)
@@ -25,8 +25,6 @@ loop do
   puts 'Would you like to play again? y/n'
   answer = gets.chomp.downcase
   break unless answer == 'y'
-
-  game.clear_board
 end
 # new_symbol = PlayGame.play_round('| X |')
 # game.update_board(new_symbol)

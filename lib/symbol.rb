@@ -26,6 +26,11 @@ class XsAndOs
     end
   end
 
+  def self.reset
+    @@all_os = []
+    @@all_xs = []
+  end
+
   def self.place_symbol(coordinates, symbol)
     x = coordinates[0].to_i
     y = coordinates[1].to_i

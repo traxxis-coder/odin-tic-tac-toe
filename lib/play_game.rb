@@ -4,6 +4,7 @@ require_relative 'symbol'
 # This module contains methods needed to run a game of tic-tac-toe
 module PlayGame
   def self.new_game
+    XsAndOs.reset
     GameBoard.new
   end
 
